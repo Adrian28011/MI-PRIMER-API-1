@@ -1,0 +1,22 @@
+﻿using MI_PRIMER_API_1.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace MI_PRIMER_API_1.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class ExternalController : ControllerBase
+    {
+        private readonly ExternalApiService _apiService;
+        public ExternalController(ExternalApiService apiService)
+        {
+            _apiService = apiService;
+        }
+        [HttpGet("users")]
+        public async Task<IActionResult> GetUsers()
+        {
+            var result = await _apiService.GetUsersAsync();
+            return Ok(result);
+        }
+    }
+}
